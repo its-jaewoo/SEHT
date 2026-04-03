@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Orbit&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Orbit", sans-serif;
+  --font-display: "Do Hyeon", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-hologram: #e6f2ff;
+  --color-hologram-dim: rgba(230, 242, 255, 0.3);
+  --color-iron: #2d2d2d;
+  --color-iron-light: #4a4a4a;
+  --color-hazard: #ffd700;
+  --color-dark: #0a0a0a;
+}
+
+body {
+  background-color: var(--color-dark);
+  color: #e0e0e0;
+  overflow-x: hidden;
+}
+
+.bg-hazard {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-hazard),
+    var(--color-hazard) 20px,
+    #000 20px,
+    #000 40px
+  );
+}
+
+.text-hologram {
+  color: var(--color-hologram);
+  text-shadow: 0 0 5px var(--color-hologram), 0 0 10px var(--color-hologram-dim);
+}
+
+.border-hologram {
+  border-color: var(--color-hologram);
+  box-shadow: 0 0 10px var(--color-hologram-dim), inset 0 0 10px var(--color-hologram-dim);
+}
+
+.bg-hologram-dim {
+  background-color: var(--color-hologram-dim);
+}
+
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.3;
+}
+
+.crt-flicker {
+  animation: flicker 0.15s infinite;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.95; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0.95; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-iron-light);
+  border: 1px solid var(--color-hologram);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-hologram);
+}
